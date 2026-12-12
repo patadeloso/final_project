@@ -15,6 +15,18 @@ def emotion_detector(text_to_analyze):
 
     response = requests.post(url, headers=headers, json=payload, timeout=30)
 
+    if response.status_code == 400:
+        return {
+            "anger": None,
+            "disgust": None,
+            "fear": None,
+            "joy": None,
+            "sadness": None,
+            "dominant_emotion": None,
+        }
+
+    response.raise_for_status()
+
     data = json.loads(response.text)
     emotions = data["emotionPredictions"][0]["emotion"]
 
